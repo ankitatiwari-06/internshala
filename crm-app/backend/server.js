@@ -16,10 +16,7 @@ app.use(express.json());
 app.use('/api/leads', leadRoutes);
 
 const dbUri = (process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/crm-leads').trim();
-mongoose.connect(dbUri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+mongoose.connect(dbUri)
 .then(() => {
   console.log('Connected to MongoDB');
   app.listen(PORT, () => {
